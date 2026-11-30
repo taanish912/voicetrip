@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Keep Tailwind's source scan deterministic in the Next.js/Turbopack build. */
+@source "../app";
+@source "../components";
+@source "../lib";
+@source "../store";
+
+:root {
+  --font-ui: 'Figtree', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Oriya', 'Noto Nastaliq Urdu', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #111;
+  color: white;
+  font-family: var(--font-ui);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Script-aware fonts keep Indian-language labels legible while Latin UI stays Figtree. */
+:lang(hi), :lang(mr) { font-family: 'Noto Sans Devanagari', 'Figtree', sans-serif; }
+:lang(kn) { font-family: 'Noto Sans Kannada', 'Figtree', sans-serif; }
+:lang(ta) { font-family: 'Noto Sans Tamil', 'Figtree', sans-serif; }
+:lang(te) { font-family: 'Noto Sans Telugu', 'Figtree', sans-serif; }
+:lang(ml) { font-family: 'Noto Sans Malayalam', 'Figtree', sans-serif; }
+:lang(bn), :lang(as) { font-family: 'Noto Sans Bengali', 'Figtree', sans-serif; }
+:lang(gu) { font-family: 'Noto Sans Gujarati', 'Figtree', sans-serif; }
+:lang(pa) { font-family: 'Noto Sans Gurmukhi', 'Figtree', sans-serif; }
+:lang(or) { font-family: 'Noto Sans Oriya', 'Figtree', sans-serif; }
+:lang(ur) { font-family: 'Noto Nastaliq Urdu', serif; }
+
+.voice-language-chip {
+  min-height: 44px;
+  min-width: 76px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Normalize the label's line box across scripts with different font metrics. */
+.voice-language-chip > span {
+  display: inline-flex;
+  min-height: 20px;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* Noto Sans Kannada's visible glyph sits slightly high in its nominal line box;
+   this tiny optical correction centers it with the other language labels. */
+.voice-language-chip > span:lang(kn) {
+  transform: translateY(2px);
+}
+
+.voice-language-scroll {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+}
+.voice-language-scroll::-webkit-scrollbar { display: none; }
+
+@keyframes voice-ripple-pulse {
+  0% { transform: scale(.72); opacity: .58; }
+  75% { opacity: .18; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+.voice-ripple-one { border-width: 1.5px; animation: voice-ripple-pulse 2.8s ease-out infinite; }
+.voice-ripple-two { border-width: 1.5px; opacity: .7; animation: voice-ripple-pulse 2.8s ease-out .9s infinite; }
+
+@keyframes voicetrip-mark-reveal {
+  0% { clip-path: inset(0 100% 0 0); opacity: .15; transform: translateY(5px) scale(.96); }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes voicetrip-wordmark-reveal {
+  0% { opacity: 0; transform: translateY(12px) scale(.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes voicetrip-tagline-reveal {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes voicetrip-launch-exit {
+  to { opacity: 0; visibility: hidden; }
+}
+.launch-screen { animation: voicetrip-launch-exit .32s ease 1.58s forwards; }
+.launch-mark { animation: voicetrip-mark-reveal .82s cubic-bezier(.2,.75,.22,1) .08s both; filter: drop-shadow(0 0 18px rgba(0,122,255,.16)); }
+.launch-wordmark { opacity: 0; animation: voicetrip-wordmark-reveal .58s cubic-bezier(.2,.75,.22,1) .48s forwards; }
+.launch-tagline { opacity: 0; animation: voicetrip-tagline-reveal .42s ease 1s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-ripple-one, .voice-ripple-two, .launch-screen, .launch-mark, .launch-wordmark, .launch-tagline {
+    animation: none !important;
+  }
+  .launch-wordmark, .launch-tagline { opacity: 1; }
+  .launch-mark { clip-path: none; }
+}
